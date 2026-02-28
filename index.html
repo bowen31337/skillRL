@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKILLRL: Evolving Agents</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .authors {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            display: inline-block;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background-color: var(--surface-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Framework Section (3 Columns) */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-secondary);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.5) 100%);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 30px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glow Effects */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .glow-2 {
+            position: absolute;
+            bottom: -5%;
+            left: -5%;
+            width: 30%;
+            height: 30%;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.1) 0%, rgba(129, 140, 248, 0) 70%);
+            border-radius: 50%;
+        }
+    </style>
+    <!-- GSAP & Motion One -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1 id="hero-title">SKILLRL: Teaching AI to <br><span class="highlight">Learn Like Experts</span></h1>
+            <p id="hero-desc">A new framework that bridges the gap between raw experience and policy improvement for
+                Large Language
+                Model (LLM) agents through automatic skill discovery and recursive evolution.</p>
+            <div class="authors" id="hero-authors">
+                Paper by Peng Xia, Jianwen Chen, Hanyang Wang, Jiaqi Liu, et al. (arXiv:2602.08234v1)
+            </div>
+        </header>
+
+        <!-- The Problem -->
+        <section class="problem-section reveal">
+            <h2>The Flaw in AI "Memory"</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+                Current LLM agents operate in isolation. When researchers try to give them "memory," they typically
+                store raw, step-by-step logs of every past action. These raw trajectories are massive, full of redundant
+                noise, and make it incredibly difficult for the AI to extract high-level, reusable behavioral patterns.
+                <br><br>
+                <strong>Human experts don't memorize every step—they distill experiences into skills. SKILLRL enables
+                    agents to do exactly that.</strong>
+            </p>
+        </section>
+
+        <!-- How It Works -->
+        <h2 class="section-title reveal">The Three Pillars of <span class="highlight">SKILLRL</span></h2>
+
+        <div class="grid-3">
+            <!-- Pillar 1 -->
+            <div class="card reveal">
+                <div class="card-icon">🧠</div>
+                <h3>Experience-Based Skill Distillation</h3>
+                <p>Instead of saving messy logs, a "teacher" model reviews the agent's past trajectories. It translates
+                    successful runs into strategic patterns and transforms failed attempts into concise "lessons" on
+                    what went wrong and how to fix it, mitigating context noise.</p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="card reveal">
+                <div class="card-icon">📚</div>
+                <h3>The SKILLBANK</h3>
+                <p>The distilled lessons are organized into a two-level hierarchical library. <strong>General
+                        Skills</strong> provide universal strategic guidance (like "search systematically"), while
+                    <strong>Task-Specific Skills</strong> offer specialized heuristics for specific scenarios (like web
+                    shopping tricks).
+                </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="card reveal">
+                <div class="card-icon">🔄</div>
+                <h3>Recursive Skill Evolution</h3>
+                <p>The library isn't static. During Reinforcement Learning (RL), the system constantly analyzes recent
+                    failures to invent brand new skills or refine existing ones. The agent's internal policy and the
+                    skill library co-evolve together to handle increasing complexity.</p>
+            </div>
+        </div>
+
+        <!-- The Results -->
+        <h2 class="section-title reveal">State-of-the-Art <span class="highlight">Results</span></h2>
+
+        <div class="results-grid">
+            <div class="stat-card reveal">
+                <div class="stat-value">89.9%</div>
+                <div class="stat-label">ALFWorld Success Rate</div>
+                <div class="stat-desc">Crushed previous memory-based methods by a massive margin in household simulation
+                    tasks.</div>
+            </div>
+
+            <div class="stat-card reveal">
+                <div class="stat-value">> 40%</div>
+                <div class="stat-label">Better than GPT-4o</div>
+                <div class="stat-desc">Using a smaller open-source model (Qwen2.5-7B), SKILLRL outperformed GPT-4o by
+                    41.9% and Gemini-2.5-Pro by 29.6%.</div>
+            </div>
+
+            <div class="stat-card reveal">
+                <div class="stat-value">15.3%</div>
+                <div class="stat-label">Overall Improvement</div>
+                <div class="stat-desc">Achieved state-of-the-art performance across ALFWorld, WebShop, and seven
+                    search-augmented tasks over strong baselines.</div>
+            </div>
+
+            <div class="stat-card reveal">
+                <div class="stat-value">10x</div>
+                <div class="stat-label">Token Compression</div>
+                <div class="stat-desc">By saving "skills" instead of "raw trajectories," the agent requires
+                    significantly less context memory to make better decisions.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="container">
+            <p id="footer-text">Based on the paper "SKILLRL: Evolving Agents via Recursive Skill-Augmented Reinforcement
+                Learning".</p>
+            <a href="https://github.com/aiming-lab/SkillRL" target="_blank" class="footer-link" id="footer-link">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                </svg>
+                Code available on GitHub
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Hero Animations ---
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+        tl.from("#hero-title", {
+            y: 50,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2
+        })
+            .from("#hero-desc", {
+                y: 30,
+                opacity: 0,
+                duration: 1
+            }, "-=0.8")
+            .from("#hero-authors", {
+                y: 20,
+                opacity: 0,
+                duration: 0.8
+            }, "-=0.6");
+
+        // --- Scroll Reveal Animations ---
+        gsap.utils.toArray(".reveal").forEach((elem) => {
+            gsap.to(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                    onEnter: () => elem.classList.add("active"),
+                    once: true
+                }
+            });
+        });
+
+        // --- Motion One: Micro-interactions ---
+        const { animate, scroll } = Motion;
+
+        // Floating Icons
+        animate(".card-icon",
+            { y: [-5, 5, -5] },
+            { duration: 4, repeat: Infinity, easing: "ease-in-out" }
+        );
+
+        // Card Hover Effects (using Motion One for smoothness)
+        document.querySelectorAll(".card, .stat-card").forEach(card => {
+            card.addEventListener("mouseenter", () => {
+                animate(card, { scale: 1.02, backgroundColor: "#2d3748" }, { duration: 0.3 });
+            });
+            card.addEventListener("mouseleave", () => {
+                animate(card, { scale: 1, backgroundColor: "rgba(30, 41, 59, 1)" }, { duration: 0.3 });
+            });
+        });
+
+        // Background Glow Movement
+        animate(".glow-1",
+            { x: [0, 50, 0], y: [0, -30, 0] },
+            { duration: 10, repeat: Infinity, easing: "ease-in-out" }
+        );
+        animate(".glow-2",
+            { x: [0, -40, 0], y: [0, 40, 0] },
+            { duration: 12, repeat: Infinity, easing: "ease-in-out" }
+        );
+
+        // Counter Animation for Stats
+        gsap.utils.toArray(".stat-value").forEach(stat => {
+            const finalValue = stat.innerText;
+            const isPercent = finalValue.includes('%');
+            const isGreaterThan = finalValue.includes('>');
+            const isX = finalValue.includes('x');
+
+            let num = parseFloat(finalValue.replace(/[^\d.-]/g, ''));
+
+            ScrollTrigger.create({
+                trigger: stat,
+                start: "top 90%",
+                onEnter: () => {
+                    gsap.fromTo(stat,
+                        { innerText: 0 },
+                        {
+                            innerText: num,
+                            duration: 2,
+                            snap: { innerText: 0.1 },
+                            ease: "power2.out",
+                            onUpdate: function () {
+                                let val = parseFloat(this.targets()[0].innerText).toFixed(1);
+                                if (isGreaterThan) val = '>' + val;
+                                if (isPercent) val += '%';
+                                if (isX) val += 'x';
+                                if (val.endsWith('.0')) val = val.slice(0, -2);
+                                stat.innerText = val;
+                            }
+                        }
+                    );
+                }
+            });
+        });
+
+        // --- Footer Animations ---
+        ScrollTrigger.create({
+            trigger: "#footer",
+            start: "top 95%",
+            onEnter: () => {
+                gsap.fromTo("#footer-text", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" });
+                gsap.fromTo("#footer-link", { y: 20, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)", delay: 0.2 });
+            }
+        });
+
+        // Footer Link Hover
+        const footerLink = document.querySelector("#footer-link");
+        if (footerLink) {
+            footerLink.addEventListener("mouseenter", () => {
+                animate(footerLink, { y: -4, backgroundColor: "rgba(56, 189, 248, 0.1)", borderColor: "rgba(56, 189, 248, 0.5)", color: "#38bdf8" }, { duration: 0.3 });
+            });
+            footerLink.addEventListener("mouseleave", () => {
+                animate(footerLink, { y: 0, backgroundColor: "rgba(30, 41, 59, 0.5)", borderColor: "#334155", color: "var(--text-main)" }, { duration: 0.3 });
+            });
+        }
+    </script>
+</body>
+
+</html>
